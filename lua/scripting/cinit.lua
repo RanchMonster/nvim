@@ -167,18 +167,27 @@ end
 local function create_gitignore(project_name)
    local gitignore_path = vim.fn.getcwd() .. "/.gitignore"
    local gitignore_code = string.format([[
-   # Build artifacts
+# Build artifacts
    build/
    %s
-   # Generated files
-   .clang-format
-   CMakeLists.txt
+   CMakeCache.txt
+   CMakeFiles/
+   Makefile
+   cmake_install.cmake
+   compile_commands.json
+   *.o
+   *.obj
+
+# Tooling caches
+   .cache/
+
 ]], project_name)
    vim.fn.writefile(vim.fn.split(gitignore_code, "\n"), gitignore_path)
 end
 
 local function init_git()
    vim.fn.system("git init")
+   vim.fn.system("git add . && git commit -m \"chore(global): Init Project\"")
 end
 
 vim.api.nvim_create_user_command("CMakeInit", function(opts)
